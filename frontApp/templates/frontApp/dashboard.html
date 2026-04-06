@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% load static %}
+{% block main %}
+    <h1 id="title" class="text-center mt-4">{{ user|title }}'s blogs</h1>
+    <div class="text-center mt-4">
+        <a href="{% url "addBlog" %}" class="btn btn-primary create-btn">Create Blog</a>
+    </div>
+    <section id="user-blogs" class="d-md-flex flex-wrap gap-4 justify-content-center px-4 mt-4"></section>
+    <script src="{% static 'js/dashboard.js' %}"></script>
+    {% comment %} <script src="{% static 'js/delete.js' %}"></script> {% endcomment %}
+{% endblock main %}

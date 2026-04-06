@@ -1,0 +1,42 @@
+{% load static %}
+<nav class="navbar sticky-top navbar-expand-md px-lg-5 bg-body-tertiary border-bottom border-secondary">
+    <div class="container-fluid px-lg-5">
+        <a class="navbar-brand ps-md-5 fw-bold fs-4" href="{% url 'home' %}">
+            <img src="{% static 'media/logo-placeholder.png' %}"
+                 alt=""
+                 style="width: 3rem">
+        Blogs101</a>
+        <button class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#navbarNavAltMarkup"
+                aria-controls="navbarNavAltMarkup"
+                aria-expanded="false"
+                aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end pe-md-5"
+             id="navbarNavAltMarkup">
+            <div class="navbar-nav pe-lg-5">
+                {% url 'display' as url %}
+                <a class="nav-link {% if request.path == url %}active{% endif %}"
+                   href="{% url 'home' %}">Home</a>
+                <div id="authenticated" class="navbar-nav pe-lg-5">
+                    {% url 'dashboard' as url %}
+                    <a class="nav-link {% if request.path == url %}active{% endif %}"
+                       href="{% url 'dashboard' %}">Dashboard</a>
+                    <a id="logout-btn" class="nav-link" role="button">Logout</a>
+                </div>
+                <div id="not-authenticated" class="navbar-nav pe-lg-5">
+                    {% url 'signup' as url %}
+                    <a class="nav-link {% if request.path == url %}active{% endif %}"
+                       href="{% url 'signupUI' %}">Signup</a>
+                    {% url 'login' as url %}
+                    <a class="nav-link {% if request.path == url %}active{% endif %}"
+                       href="{% url 'loginUI' %}">Login</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</nav>
+<script src="{% static 'js/navbar.js' %}"></script>

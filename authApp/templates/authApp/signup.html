@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% load static %}
+{% block main %}
+    <div class="container vh-100 mt-5">
+        <form id="signup-form"
+              method="post"
+              class="col-11 col-md-6 col-lg-4 mx-auto mt-5">
+            {% csrf_token %}
+            <h1>Signup</h1>
+            <div class="input-container">
+                <label for="username">
+                    Username<sup>*</sup>
+                </label>
+                <input class="form-control"
+                       autofocus
+                       required
+                       autocomplete="off"
+                       type="text"
+                       name="username"
+                       id="username"
+                       placeholder="Enter username">
+                <p id="username-error"></p>
+                <label for="email">
+                    Email<sup>*</sup>
+                </label>
+                <input class="form-control"
+                       required
+                       autocomplete="off"
+                       type="email"
+                       name="email"
+                       id="email"
+                       placeholder="Enter email">
+                <p id="email-error"></p>
+                <div class="password-wrapper">
+                    <label for="password">
+                        Password<sup>*</sup>
+                    </label>
+                    <input class="form-control password-input"
+                           required
+                           type="password"
+                           name="password"
+                           id="password"
+                           placeholder="Enter password">
+                    <span onclick="togglePassword(event)" class="password-toggle px-1">
+                        <img id="password-hidden"
+                             src="{% static 'media/password-hidden.png' %}"
+                             alt=""
+                             style="width: 2rem">
+                        <img id="password-shown"
+                             class="d-none"
+                             src="{% static 'media/password-shown.png' %}"
+                             alt=""
+                             style="width: 2rem">
+                    </span>
+                </div>
+                <p id="password-error"></p>
+                <label for="confirm-password">
+                    Confirm Password<sup>*</sup>
+                </label>
+                <input class="form-control password-input"
+                       required
+                       type="password"
+                       name="confirm-password"
+                       id="confirm-password"
+                       placeholder="Cofirm password">
+                <p id="confirm-error"></p>
+            </div>
+            <div>
+                <button class="submit-btn mb-2" id="submit-btn" disabled type="submit">Signup</button>
+            </div>
+            <p class="form-footer">
+                Already have an account? <a href="{% url "loginUI" %}">Login</a>
+            </p>
+        </form>
+        <h2 id="toast"></h2>
+    </div>
+    <script src="{% static 'js/validation.js' %}"></script>
+    <script src="{% static 'js/password.js' %}"></script>
+    <script src="{% static 'js/signup.js' %}"></script>
+{% endblock main %}

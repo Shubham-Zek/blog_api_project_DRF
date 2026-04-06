@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% load static %}
+{% block main %}
+    <div class="container vh-100 mt-5">
+        <form id="login-form"
+              method="post"
+              class="col-11 col-md-6 col-lg-4 mx-auto mt-5">
+            <h1>Login</h1>
+            <div class="input-container">
+                <label for="username">
+                    Username<sup>*</sup>
+                </label>
+                <input class="form-control"
+                       autofocus
+                       required
+                       autocomplete="off"
+                       type="text"
+                       name="username"
+                       id="username"
+                       placeholder="Enter username">
+                <p id="username-error"></p>
+                <div class="password-wrapper">
+                    <label for="password">
+                        Password<sup>*</sup>
+                    </label>
+                    <input class="form-control password-input"
+                           required
+                           type="password"
+                           name="password"
+                           id="password"
+                           placeholder="Enter password">
+                    <span onclick="togglePassword(event)" class="password-toggle px-1">
+                        <img id="password-hidden"
+                             src="{% static 'media/password-hidden.png' %}"
+                             alt=""
+                             style="width: 2rem">
+                        <img id="password-shown"
+                             class="d-none"
+                             src="{% static 'media/password-shown.png' %}"
+                             alt=""
+                             style="width: 2rem">
+                    </span>
+                </div>
+            </div>
+            {% for i in messages %}<p class="alert alert-danger">{{ i }}</p>{% endfor %}
+            <div class="btn-group">
+                <button class="submit-btn mb-2" type="submit">Login</button>
+                {% comment %} <button class="reset-btn" type="reset">Cancel</button> {% endcomment %}
+            </div>
+            <p class="form-footer">
+                Don't have an account? <a href="{% url "signupUI" %}">Signup</a>
+            </p>
+        </form>
+    </div>
+    <script src="{% static 'js/password.js' %}"></script>
+    <script src="{% static 'js/login.js' %}"></script>
+
+{% endblock main %}

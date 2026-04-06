@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% load static %}
+{% block main %}
+  <div class="container vh-100">
+    <form id="add-blog-form"
+          method="post"
+          enctype="multipart/form-data"
+          class="col-md-8 mx-auto py-3 mt-2">
+      <h1>Add Blog</h1>
+      <div class="input-container">
+        <label for="title">
+          Title<sup>*</sup>
+        </label>
+        <input class="form-control"
+               autofocus
+               required
+               autocomplete="off"
+               type="text"
+               name="title"
+               id="title"
+               placeholder="Enter name">
+        <label for="content">
+          Content<sup>*</sup>
+        </label>
+        <textarea required id="content" name="content" rows="10"> </textarea>
+        <label for="category">Category</label>
+        <select class="form-control" name="category" id="category">
+          <option value="">----------</option>
+          <option value="travel">Travel</option>
+          <option value="food_cooking">Food and Cooking</option>
+          <option value="technology">Technology</option>
+          <option value="lifestyle">Lifestyle</option>
+          <option value="entertainment">Entertainment</option>
+        </select>
+        <label for="image">
+          Image<sup>*</sup>
+        </label>
+        <input class="form-control"
+               required
+               type="file"
+               name="image"
+               id="image"
+               placeholder="Enter name">
+      </div>
+      {% for i in messages %}<p class="alert alert-danger">{{ i }}</p>{% endfor %}
+      <div class="btn-group">
+        <button class="draft-submit-btn mb-1"
+                type="submit"
+                name="status"
+                value="draft">Save</button>
+        <button class="submit-btn" type="submit" name="status" value="published">Publish</button>
+      </div>
+    </form>
+  </div>
+  <script src="{% static 'js/add.js' %}"></script>
+  {% comment %} <script src="{% static 'tinymce/tinymce.min.js' %}"></script>
+      <script>
+tinymce.init({
+    selector: 'textarea',
+    height: 200,
+    menubar: false,
+    plugins: 'lists link image charmap preview',
+    toolbar: 'undo redo | styleselect | bold italic | alignleft aligncenter alignright | link image | preview',
+})
+  </script> {% endcomment %}
+{% endblock main %}

@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% load static %}
+{% block main %}
+    <div class="container vh-100">
+        <form id="edit-blog-form"
+              method="post"
+              enctype="multipart/form-data"
+              class="col-md-8 mx-auto py-3 mt-2">
+            <h1>Edit Blog</h1>
+            <div class="input-container">
+                <label for="title">
+                    Title<sup>*</sup>
+                </label>
+                <input class="form-control"
+                       autofocus
+                       required
+                       autocomplete="off"
+                       type="text"
+                       name="title"
+                       id="title"
+                       placeholder="Enter name">
+                <p id="title-error"></p>
+                <label for="content">
+                    Content<sup>*</sup>
+                </label>
+                <textarea id="content" class="form-control" required name="content">{{blog.content}}</textarea>
+                <p id="content-error"></p>
+                <label for="category">Category</label>
+                <select class="form-control" name="category" id="category">
+                    <option {% if blog.category == '' %}selected{% endif %} value="">----------</option>
+                    <option {% if blog.category == 'travel' %}selected{% endif %} value="travel">Travel</option>
+                    <option {% if blog.category == 'food_cooking' %}selected{% endif %}
+                            value="food_cooking">Food and Cooking</option>
+                    <option {% if blog.category == 'technology' %}selected{% endif %}
+                            value="technology">Technology</option>
+                    <option {% if blog.category == 'lifestyle' %}selected{% endif %}
+                            value="lifestyle">Lifestyle</option>
+                    <option {% if blog.category == 'entertainment' %}selected{% endif %}
+                            value="entertainment">Entertainment</option>
+                </select>
+                <p id="category-error"></p>
+                <div>
+                    <label>Current Image:</label>
+                    <img id="current-image" src="{{ blog.image.url }}"
+                         alt="Current Image"
+                         style="max-width: 120px">
+                    <br>
+                    <label for="image">New Image</label>
+                    <input class="form-control" type="file" name="image" id="image">
+                    <p id="image-error"></p>
+                </div>
+            </div>
+            {% for i in messages %}<p class="alert alert-danger">{{ i }}</p>{% endfor %}
+            <div class="btn-group">
+                <button class="draft-submit-btn mb-1" type="submit">Save</button>
+            </div>
+        </form>
+    </div>
+    <script src="{% static 'js/edit.js' %}"></script>
+{% endblock main %}
