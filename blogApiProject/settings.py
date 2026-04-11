@@ -79,10 +79,21 @@ WSGI_APPLICATION = "blogApiProject.wsgi.application"
 # Database
 # https://docs.djangoproject.com/en/6.0/ref/settings/#databases
 
+# DATABASES = {
+#     "default": {
+#         "ENGINE": "django.db.backends.sqlite3",
+#         "NAME": BASE_DIR / "db.sqlite3",
+#     }
+# }
+
 DATABASES = {
     "default": {
-        "ENGINE": "django.db.backends.sqlite3",
-        "NAME": BASE_DIR / "db.sqlite3",
+        "ENGINE": "django.db.backends.mysql",
+        "NAME": "djangoApiBlogApp",
+        "USER": "root",
+        "PASSWORD": "Z",
+        "HOST": "localhost",
+        "PORT": "3306",
     }
 }
 
@@ -135,8 +146,13 @@ MEDIA_ROOT = BASE_DIR / "media"
 
 LOGIN_URL = "login"
 
-#Allowed Hosts
-ALLOWED_HOSTS=['192.168.1.8', 'localhost']
+# Allowed Hosts
+ALLOWED_HOSTS = ["192.168.1.4", "localhost"]
 
 # Cors Allowed Origins
-CORS_ALLOWED_ORIGINS = ['http://localhost:5173','http://localhost:5174','http://localhost:8081']
+CORS_ALLOWED_ORIGINS = [
+    "http://localhost:5173",
+    "http://localhost:5174",
+    "http://localhost:8081",
+    "http://localhost:8001",
+]

@@ -19,11 +19,12 @@ class BlogViewset(viewsets.ModelViewSet):
         return [permission() for permission in permission_classes]
 
     def get_queryset(self):
-        queryset = Blog.objects.all()
+        # queryset = Blog.objects.all()
         #! Filter by username
-        username = self.request.query_params.get("author", None)  
-        if username is not None:
-            queryset = queryset.filter(author__username=username)
+        username = self.request.query_params.get("author", "")  
+        queryset = Blog.objects.raw('CALL GetBlogsByAuthor(%s)', [username])
+        # if username is not None:
+        #     queryset = queryset.filter(author__username=username)
         return queryset
     
     def perform_create(self, serializer):
